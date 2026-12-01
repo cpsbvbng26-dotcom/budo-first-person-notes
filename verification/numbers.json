@@ -6,25 +6,17 @@
   ],
   "dates": {
     "2026-11-20": "この記録を置いた日。cpsbvbng26-dotcom の利益相反の記録の日",
-    "2026-11-23": "cpsbvbng26-dotcom の利益相反の記録に、氣の原理の研究を検討して進めないと決めた節が足された日",
-    "2026-12-01": "名乗りの頁を置いた日。その日の Web 検索の日"
+    "2026-11-23": "cpsbvbng26-dotcom の利益相反の記録に、氣の原理の研究を検討して進めないと決めた節が足された日"
   },
   "fixed": [
     { "re": "CC BY 4\\.0", "why": "LICENSE の版" },
     { "re": "0009-0000-1406-0547", "why": "運営者の ORCID iD" },
-    { "re": "決めごと 1[05]|rule 1[05]", "why": "cpsbvbng26-dotcom の決めごとの番号（10 は存命の人物、15 は独学の系列）" },
-    { "re": "最低 10 回|at least 10 times", "why": "cpsbvbng26-dotcom の決めごと 18（確かめる回数）" },
-    { "re": "IQ217|(?<![0-9])217(?![0-9])", "why": "名乗りの頁の設定上の数値。設定の節の外に出ないことは tenki_kenri_ryu が見る" },
-    { "re": "第1条第(?:2|15)号|Article 1, item (?:2|15)", "why": "軽犯罪法の条と号" }
+    { "re": "決めごと 1[05]|rule 1[05]", "why": "cpsbvbng26-dotcom の決めごとの番号（10 は存命の人物、15 は独学の系列）" }
   ],
   "counts": [
     { "re": "通算 (\\d+) 年", "count": "years_total" },
     { "re": "for (\\d+) years in all", "count": "years_total" },
     { "re": "そのうち (\\d+) 年は", "count": "years_teacher" },
-    { "re": "For (\\d+) of those years", "count": "years_teacher" },
-    { "re": "構えは (\\d+) つ", "count": "kamae" },
-    { "re": "There are (\\d+) postures", "count": "kamae" },
-    { "re": "型は (\\d+) つ", "count": "kata" },
-    { "re": "There are (\\d+) forms", "count": "kata" }
+    { "re": "For (\\d+) of those years", "count": "years_teacher" }
   ]
 }

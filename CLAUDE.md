@@ -23,9 +23,6 @@ cpsbvbng26-dotcom の十の外に置く。横断の検査（`check_ecosystem.js`
 7. **所属を書かない。運営者が在籍する大学の名を、どの綴り（漢字・片仮名・平仮名・ローマ字・英語・ドメイン）でも書かない。運営者のほかの創作の場の名を書かない。自称の肩書きを書かない**。
    決めごと 10 の項目、ある学位の名、政治の団体のことも書かない。使わない語は `verification/rules.py` に符号にして置いてある。
    稽古の所属団体の名は、利益相反の記録が所属の経歴の開示として書いたもので、この決めの外にある。
-   2026-12-01 に利用者が求め、Claude が決めた例外として、「天機剣理流開祖」の名乗りだけは、`ryuha/tenki-kenri-ryu.md` と
-   `ryuha/tenki-kenri-ryu.en.md` の中で使う。ほかのファイルには書かない。頁は、名乗り・設定・経験の典拠・法的な枠を節に分け、
-   設定は創作であり事実の主張ではないと書く。設定の語（身体的知性 IQ217 ほか）は設定の節の外に出さない。`verification/check.py` が見る。
 8. **新しい連絡先を作らない。メールアドレスを書かない**。窓口は誤りの知らせの様式と `SECURITY.md` だけ。
    `SECURITY.md`・`.github/ISSUE_TEMPLATE/error-report.yml`・`.github/checked-intake/verify.js`・
    `.github/workflows/checked-intake.yml`・`.github/workflows/empty-issue.yml` は cpsbvbng26-dotcom の正本の

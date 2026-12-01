@@ -100,6 +100,7 @@ No part of this record claims that anything was checked.
 - The teachings and techniques of the school are not explained from general knowledge.
 - The teacher's name, and anything that would identify the teacher, are not written. Nor are the names of other students.
 - Sophaxis is not handled in this record.
+- The operator's self-given name is set out on a separate site, Tenki Kenri-ryū (https://tenki-kenri-ryu.vercel.app/), and is not handled in this record.
 - The principle of ki is not made a research topic of the self-taught series.
 
 ## Form of the record

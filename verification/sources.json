@@ -1,12 +1,11 @@
 {
   "_": [
     "体験の記録が拠る、運営者の公開の記録からの引用です。どれも cpsbvbng26-dotcom の main の、記したコミットの版から一字一句そのまま写しました。",
-    "verification/check.py は、体験の記録の数と日付と語を、ここの引用と突き合わせます。--online は、同じファイルを main から取り寄せ直し、引用がいまもそこにあるかを見ます。",
-    "名が tkr- で始まる引用は、名乗りの頁（ryuha/）の経験の典拠と法的な枠が拠るものです。"
+    "verification/check.py は、体験の記録の数と日付と語を、ここの引用と突き合わせます。--online は、同じファイルを main から取り寄せ直し、引用がいまもそこにあるかを見ます。"
   ],
   "repository": "cpsbvbng26-dotcom/cpsbvbng26-dotcom",
-  "commit": "d2c014d54c4b848efd3256f3c01bc16258b728a3",
-  "read": "2026-12-01",
+  "commit": "64ea87e31b2741e89a2cc92fe802a0be614f8190",
+  "read": "2026-11-23",
   "quotes": {
     "coi-years": { "file": "docs/conflicts-of-interest.md", "text": "私は、心身統一合氣道を 7 年間経験しました。" },
     "coi-org": { "file": "docs/conflicts-of-interest.md", "text": "稽古の所属団体は、心身統一合氣道会です。" },
@@ -24,17 +23,6 @@
     "solitary-years": { "file": "notes/solitary-school.html", "text": "本場である栃木で通算 7 年。" },
     "cv-gokyu": { "file": "cv.html", "text": "<p>心身統一合氣道 五級<span>2020 年 1 月 1 日（免状の日付）" },
     "cv-shokyu": { "file": "cv.html", "text": "<p>心身統一道 初級<span>2020 年 1 月 1 日（免状の日付）" },
-    "cv-self-reported": { "file": "cv.html", "text": "本人の申告です。証書は手元にありますが、検証ページが無いので、修了証とは別に置いています。" },
-    "tkr-not-school": { "file": "notes/solitary-school.html", "text": "これは流派ではない。" },
-    "tkr-no-rank": { "file": "notes/solitary-school.html", "text": "<p><b>位も称号も持たない。教えない。名乗りもしない。</b>継承者もいない。" },
-    "tkr-others": { "file": "notes/solitary-school.html", "text": "<p><b>武術は、他者の前でしか検証されない。</b>" },
-    "tkr-alone": { "file": "notes/solitary-school.html", "text": "<p><b>しかし稽古の大半は、一人で行われる。</b>" },
-    "tkr-unverified": { "file": "notes/solitary-school.html", "text": "<b>相手がいても、検証は成立していない。</b>" },
-    "tkr-errata": { "file": "README.md", "text": "公開したものの誤りは、消さずに正誤表と[訂正の記録](https://github.com/cpsbvbng26-dotcom/self-correction)に残しています。" },
-    "tkr-window": { "file": "README.md", "text": "名前は黄金比の窓の予想（Golden-window conjecture）で、窓は割引因子の 1/φ から 2/3 までを指します。" },
-    "tkr-solved": { "file": "README.md", "text": "予想は解決済みです。" },
-    "tkr-ten": { "file": "CLAUDE.md", "text": "**合っているかを、最低 10 回確かめる。**" },
-    "tkr-law-2": { "file": "verification/statutes.json", "text": "二 正当な理由がなくて刃物、鉄棒その他人の生命を害し、又は人の身体に重大な害を加えるのに使用されるような器具を隠して携帯していた者" },
-    "tkr-law-15": { "file": "verification/statutes.json", "text": "十五 官公職、位階勲等、学位その他法令により定められた称号若しくは外国におけるこれらに準ずるものを詐称し、又は資格がないのにかかわらず、法令により定められた制服若しくは勲章、記章その他の標章若しくはこれらに似せて作つた物を用いた者" }
+    "cv-self-reported": { "file": "cv.html", "text": "本人の申告です。証書は手元にありますが、検証ページが無いので、修了証とは別に置いています。" }
   }
 }

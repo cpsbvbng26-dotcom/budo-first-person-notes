@@ -19,8 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rules  # noqa: E402
 from rules import add, jload, sub  # noqa: E402
 
-RYU = ["ryuha/tenki-kenri-ryu.md", "ryuha/tenki-kenri-ryu.en.md"]
-PROSE = ["README.md", "README.en.md"] + RYU
+PROSE = ["README.md", "README.en.md"]
 EXP = "records/experience.json"
 VER = "records/verification.json"
 SRC = "verification/sources.json"
@@ -342,201 +341,7 @@ def person_names(F):
     return bad
 
 
-# ------------------------------------------------------------------ the page of the self-given name (2026-12-01)
-# The operator asked to take the name 天機剣理流開祖 as a self-given name, not as a paper, with the legal risk weighed to the
-# full; Claude decided the form. The name is a narrow exception to the rule on self-titles (CLAUDE.md rule 7) and lives only
-# in the two files of RYU. The page keeps fact (the name, the sources of experience, the legal frame) apart from lore, which
-# is fiction and says so; the lore's figures and names never leave the lore section.
-NAME_WORDS = ["天機剣理流", "Tenki Kenri-ryū", "Tenki Kenri-ryu", "founder of Tenki"]
-NAME_LINE = ("\n天機剣理流開祖 根本卓哉\n", "\nTakuya Nemoto, founder of Tenki Kenri-ryū\n")
-RYU_HEADS = (["## 名乗り", "## 字義", "## 理", "## 設定（創作であり、事実の主張ではありません）", "## 経験の典拠", "## 法的な枠"],
-             ["## The self-given name", "## What the characters mean", "## The principles", "## Lore (fiction, not a claim of fact)",
-              "## Where the experience is recorded", "## The legal frame"])
-LORE_SAYS = (["この節は設定です。\n創作であり、事実の主張ではありません。\n運営者の実際の能力についても、何も主張しません。",
-              "217 は設定上の数値で、測った値ではありません。", "知能検査は、身体的知性を測りません。", "217 は、標準の IQ の尺度の外にあります。",
-              "どれも心の置き方の比喩で、体の姿勢ではありません。", "どれも考えの運びで、体を動かす手順はありません。",
-              "稽古は、すべて独りで行います。\n相手を置かず、刃物を持たず、体を動かす手順もありません。"],
-             ["This section is lore.\nIt is fiction, not a claim of fact.\nNo claim is made about the real abilities of the operator either.",
-              "The figure 217 is a value of the lore, not a measured value.", "Intelligence tests do not measure bodily intelligence.",
-              "The figure 217 lies outside the standard IQ scales.", "Each is a metaphor for where the mind is placed, not a stance of the body.",
-              "Each is a movement of thought; none is a movement of the body.", "All training is done alone.\nThere is no partner, no blade and no procedure that moves the body."])
-LORE_TERMS = (["IQ217", "身体的知性", "窓待ち", "独り立ち", "筆持ち", "正誤断ち", "窓読み", "重ね改め", "不動点帰し", "空座", "奥義", "消さずの太刀",
-               "禁じ手", "消し斬り", "借り位", "抜き身"],
-              ["IQ217", "bodily intelligence", "Madomachi", "Hitoridachi", "Fudemochi", "Seigodachi", "Madoyomi", "Kasane-aratame",
-               "Fudoten-gaeshi", "Karaza", "secret form", "Kesazu no tachi", "Forbidden moves", "Keshigiri", "Karigurai", "Nukimi"])
-LEGAL_SAYS = (["天機剣理流は、既存のどの流派とも、どの団体とも関係がありません。", "既存の流派から派生したものではなく、どの団体の承認も受けていません。",
-               "運営者が稽古した合氣道の団体も、ここに含みます。", "その団体の技も教えも、ここには書きません。", "氣について、何も主張しません。肯定も否定もしません。",
-               "系譜も伝書も伝承も由緒も、何も名乗りません。", "会員を募らず、費用を取らず、免状を出さず、教えず、継がせません。",
-               "開祖の名乗りは一代限りで、根本卓哉の後に開祖は立ちません。", "健康・心身・霊的な面での働きを、何も主張しません。",
-               "実の刃物を持たず、刃物を使う稽古も勧めません。", "開祖の名乗りは、法令が定める称号ではありません。", "この読みは、弁護士の確認を受けていません。",
-               "2026-12-01 の Web 検索では、天機剣理流という名の流派は見つかりませんでした。", "字面の近い実在の流派に天然理心流があり、天機剣理流はこれと関係がありません。",
-               "商標の登録簿（J-PlatPat）には、この作業環境から届かず、確かめていません。", "設定の節は創作で、事実の主張ではありません。"],
-              ["Tenki Kenri-ryū has no relation to any existing school or any organisation.", "It is not derived from any existing school, and no organisation has approved it.",
-               "This includes the aikido organisation with which the operator trained.", "None of that organisation's techniques or teachings are written here.",
-               "No claim is made about ki, either for or against.", "No lineage, scroll of transmission, transmission or pedigree is claimed.",
-               "No members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.",
-               "The founder's title is for one generation only; no founder comes after Takuya Nemoto.", "No claim is made about any benefit to health, mind or spirit.",
-               "No real blade is held, and no training with blades is recommended.", "The founder's title is not a title set by law.", "This reading has not been checked by a lawyer.",
-               "A web search on 2026-12-01 found no school named Tenki Kenri-ryū.", "The nearest real name is Tennen Rishin-ryū (天然理心流), and Tenki Kenri-ryū has no relation to it.",
-               "The trademark register (J-PlatPat) could not be reached from this working environment and has not been checked.", "The lore section is fiction, not a claim of fact."])
-RANK_SENTENCE = ("宗家・流祖・師範・免許皆伝・段位・入門・月謝の、どれも置きません。",
-                 "None of the following is held: head of a house, founder of a lineage, master instructor, full licence, dan rank, admission, monthly fee.")
-RANK_WORDS = ["宗家", "流祖", "師範", "免許皆伝", "段位", "入門", "月謝"]
-# Names of techniques and styles from manga, anime, games and real koryū that the page must not borrow (a short guard, not a
-# proof of originality; the forms' names are built from this page's own vocabulary). 天然理心流 is named only in the legal frame.
-BORROWED = ["飛天御剣流", "九頭龍閃", "天翔龍閃", "牙突", "燕返し", "一閃", "二天一流", "一刀流", "新陰流", "示現流", "神道流", "新當流", "明鏡止水", "無想転生",
-            "水の呼吸", "居合", "抜刀術", "卍解", "Hiten Mitsurugi", "Tsubame", "Niten"]
-RYU_LAW = {"tkr-law-2": "軽犯罪法第1条第2号は、", "tkr-law-15": "軽犯罪法第1条第15号は、"}
-
-
-def blocks(text, heads):
-    """The text of each h2 of the page, by heading; None if the h2 are not exactly the given ones in order."""
-    hs = [line for line in text.split("\n") if line.startswith("## ")]
-    if hs != heads:
-        return None
-    out = {}
-    for n, h in enumerate(heads):
-        i = text.index("\n" + h + "\n")
-        j = text.index("\n" + heads[n + 1] + "\n") if n + 1 < len(heads) else len(text)
-        out[h] = text[i:j]
-    return out
-
-
-def count_sub(text, head):
-    """The number of h4 under an h3 of the lore."""
-    i = text.find("\n" + head + "\n")
-    if i < 0:
-        return None
-    j = text.find("\n### ", i + len(head) + 2)
-    return text[i:j if j >= 0 else len(text)].count("\n#### ")
-
-
-def kamae(F):
-    return count_sub(F.get(RYU[0], ""), "### 構え")
-
-
-def kata(F):
-    return count_sub(F.get(RYU[0], ""), "### 型")
-
-
-def tenki_kenri_ryu(F):
-    """The page of the self-given name: the name in its two files only; fact and lore apart; the lore says it is fiction and
-    keeps its figures and names to itself; the legal frame; the sources of experience are kept quotations; the statutes are
-    quoted from the kept copy; no rank words; no borrowed names; the exception is in CLAUDE.md."""
-    bad = []
-    Q = quotes(F)
-    for lang, f in enumerate(RYU):
-        t = F.get(f)
-        if t is None:
-            bad.append(f + ": missing")
-            continue
-        other = RYU[1 - lang].split("/")[-1]
-        if "](./" + other + ")" not in t.split("\n## ")[0]:
-            bad.append(f + ": does not link the page in the other language")
-        B = blocks(t, RYU_HEADS[lang])
-        if B is None:
-            bad.append(f + ": the sections are not the name, meanings, principles, lore, sources and legal frame, in order")
-            continue
-        h = RYU_HEADS[lang]
-        if NAME_LINE[lang] not in B[h[0]]:
-            bad.append(f + ": the self-given name is not on its own line in the first section")
-        lore = B[h[3]]
-        for s in LORE_SAYS[lang]:
-            if s not in lore:
-                bad.append(f + ": the lore lacks「" + s[:24] + "」")
-        if not lore.split("\n", 3)[-1].lstrip("\n").startswith(LORE_SAYS[lang][0].split("\n")[0]):
-            bad.append(f + ": the lore does not open by saying it is lore")
-        for w in LORE_TERMS[lang] + ["217"]:
-            if w not in lore:
-                bad.append(f + ": the lore lacks its term「" + w + "」")
-            for k in h:
-                if k != h[3] and w in B[k]:
-                    bad.append(f + ": the lore's「" + w + "」is outside the lore, in " + k)
-        legal = B[h[5]]
-        for s in LEGAL_SAYS[lang]:
-            if s not in legal:
-                bad.append(f + ": the legal frame lacks「" + s[:24] + "」")
-        if RANK_SENTENCE[lang] not in legal:
-            bad.append(f + ": the legal frame lacks the sentence on ranks")
-        rest = t.replace(RANK_SENTENCE[lang], "")
-        for w in RANK_WORDS:
-            if w in rest:
-                bad.append(f + ": a word of rank or schooling「" + w + "」outside the sentence that holds none")
-        for w in BORROWED:
-            if w in t:
-                bad.append(f + ": a borrowed name「" + w + "」")
-        cited = set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`", B[h[4]] + legal))
-        for k in sorted(cited):
-            if k not in Q:
-                bad.append(f + ": cites「" + k + "」, which is not a kept quotation")
-        for k in Q:
-            if k.startswith("tkr-") and k not in cited:
-                bad.append(f + ": does not cite the kept quotation " + k)
-        if lang == 0:
-            for k, lead in RYU_LAW.items():
-                m = re.search(re.escape(lead) + "「([^」]+)」", legal)
-                if not m or m.group(1) not in Q.get(k, {}).get("text", "") or Q.get(k, {}).get("file") != "verification/statutes.json":
-                    bad.append(f + ": the words of " + lead + " are not quoted from the kept copy " + k)
-    J, E = kamae(F), count_sub(F.get(RYU[1], ""), "### Postures")
-    if not J or J != E or kata(F) != count_sub(F.get(RYU[1], ""), "### Forms"):
-        bad.append("the two pages do not have the same postures and forms")
-    for f, t in F.items():
-        if f in RYU or f in ("CLAUDE.md", "verification/check.py", "verification/numbers.json"):
-            continue
-        for w in NAME_WORDS + ["IQ217", "身体的知性"]:
-            if w in t:
-                bad.append(f + ": 「" + w + "」 outside the page of the self-given name")
-    if "「天機剣理流開祖」の名乗りだけは" not in F.get("CLAUDE.md", ""):
-        bad.append("CLAUDE.md: the exception to rule 7 for the self-given name is not recorded")
-    return bad
-
-
-# The operator's own statement of 2026-12-01: in the reason of the sword the school is the same as aikido, and in everything else
-# it differs. Aikido is the art in general; the page says nothing about what aikido's reason of the sword is, describes no
-# technique or teaching (rule 4), and is not derived from, part of or approved by any aikido school or organisation.
-AIKIDO_SAYS = (["運営者は 2026-12-01 に、剣の理という点では、天機剣理流は合気道と同じだと述べました。", "ほかの点では、合気道と違うとも述べました。",
-                "ここで言う合気道は、武道の名で、どの団体も指しません。", "合気道の剣の理が何かは、ここには書きません。",
-                "剣の理が同じだというのは開祖自身の読みで、合気道についての主張ではありません。",
-                "天機剣理流は、どの合気道の流派や団体から派生したものでも、その一部でもなく、承認も受けていません。",
-                "運営者が稽古した合氣道の団体も、ここに含みます。"],
-               ["On 2026-12-01 the operator said that, in the reason of the sword, Tenki Kenri-ryū is the same as aikido.",
-                "He also said that in everything else it differs from aikido.", "Aikido here is the name of a martial art, not of any organisation.",
-                "What the reason of the sword is in aikido is not written here.",
-                "That the reason of the sword is shared is the founder's own reading, not a claim about aikido.",
-                "Tenki Kenri-ryū is not derived from any aikido school or organisation, is not part of one, and is not approved by one.",
-                "This includes the aikido organisation with which the operator trained."])
-AIKIDO_WORDS = ["合気道", "合氣道", "aikido", "Aikido", "合気", "合氣"]
-AIKIDO_TERMS = ["四方投げ", "小手返し", "入身", "転換", "呼吸投げ", "一教", "二教", "三教", "四教", "五教", "天地投げ", "回転投げ", "受け身", "受身", "体技",
-                "統一体", "氣の原理", "臍下", "shihonage", "kotegaeshi", "iriminage", "ikkyo", "nikyo", "tenkan", "irimi", "ukemi", "jo ", "bokken"]
-
-
-def aikido_passage(F):
-    """The operator's statement on aikido is pinned in the sources section of both pages, word for word, and nothing else in
-    the pages names aikido or uses its vocabulary."""
-    bad = []
-    for lang, f in enumerate(RYU):
-        t = F.get(f, "")
-        B = blocks(t, RYU_HEADS[lang]) or {}
-        src = B.get(RYU_HEADS[lang][4], "")
-        legal = B.get(RYU_HEADS[lang][5], "")
-        for s in AIKIDO_SAYS[lang][:-1]:
-            if s not in src:
-                bad.append(f + ": the sources lack the statement「" + s[:28] + "」")
-        if AIKIDO_SAYS[lang][-1] not in legal:
-            bad.append(f + ": the legal frame lacks「" + AIKIDO_SAYS[lang][-1][:28] + "」")
-        rest = t
-        for s in AIKIDO_SAYS[lang]:
-            rest = rest.replace(s, "")
-        for w in AIKIDO_WORDS:
-            if w in rest:
-                bad.append(f + ": aikido named outside the pinned sentences「" + w + "」")
-        for w in AIKIDO_TERMS:
-            if w in t:
-                bad.append(f + ": a word of aikido's practice「" + w.strip() + "」")
-    return bad
-
-
-COUNTERS = {"years_total": years_total, "years_teacher": years_teacher, "kamae": kamae, "kata": kata}
+COUNTERS = {"years_total": years_total, "years_teacher": years_teacher}
 
 CHECKS = [
     ("The records: fields, kinds, numbering, sources that are kept quotations, own accounts that say so, an item of verification for every entry", schema),
@@ -558,8 +363,6 @@ CHECKS = [
     ("The writing rules: です/ます, no second person, no bold, one dash per paragraph, short sentences", lambda F: rules.prose(F, PROSE)),
     ("Every number in prose is in the ledger of numbers, and every count matches the sources", lambda F: rules.numbers(F, PROSE, COUNTERS, PROSE)),
     ("README.md and README.en.md link each other, disclose the language model and name the licences", rules.readme_pair),
-    ("The page of the self-given name: the name in its two files only, lore apart and labelled as fiction, the legal frame, kept quotations and statutes, no rank or borrowed names, the exception in CLAUDE.md", tenki_kenri_ryu),
-    ("The operator's statement of 2026-12-01 on aikido is pinned in both pages, and nothing else in them names aikido or its practice", aikido_passage),
     (".zenodo.json: one creator with the ORCID iD, the licence of LICENSE, the disclosure, the licence sentence, related identifiers found in the repository", rules.zenodo),
 ]
 
@@ -640,52 +443,10 @@ BREAKS = [
     (C[17], "the English prose says 5 years under the teacher", sub("README.en.md", "For 4 of those years", "For 5 of those years")),
     (C[17], "a number not in the ledger of numbers", add("README.md", "\n稽古は 300 回でした。\n")),
     (C[18], "README.md does not link the English page", sub("README.md", "[English](./README.en.md)", "English")),
-    (C[21], ".zenodo.json loses the disclosure", sub(".zenodo.json", "Claude is not an author.", "Claude helped.")),
-    (C[21], ".zenodo.json gives an affiliation", sub(".zenodo.json", '"orcid": "0009-0000-1406-0547"', '"orcid": "0009-0000-1406-0547", "affiliation": "x"')),
-    (C[21], ".zenodo.json names the MIT licence", sub(".zenodo.json", '"license": "cc-by-4.0"', '"license": "mit"')),
-    (C[21], ".zenodo.json names another repository in the title", sub(".zenodo.json", '"title": "budo-first-person-notes: ', '"title": "self-correction: ')),
-]
-
-T = "The page of the self-given name: the name in its two files only, lore apart and labelled as fiction, the legal frame, kept quotations and statutes, no rank or borrowed names, the exception in CLAUDE.md"
-K = "The operator's statement of 2026-12-01 on aikido is pinned in both pages, and nothing else in them names aikido or its practice"
-J, EN = RYU
-BREAKS += [
-    (T, "the Japanese page is removed", lambda G: G.pop(J)),
-    (T, "the self-given name is dropped from its line", sub(J, "\n天機剣理流開祖 根本卓哉\n", "\n根本卓哉\n")),
-    (T, "the English name line is changed", sub(EN, "\nTakuya Nemoto, founder of Tenki Kenri-ryū\n", "\nTakuya Nemoto\n")),
-    (T, "the lore heading stops saying it is fiction", sub(J, "## 設定（創作であり、事実の主張ではありません）", "## 設定")),
-    (T, "the lore drops that 217 is not measured", sub(J, "217 は設定上の数値で、測った値ではありません。\n", "")),
-    (T, "the English lore drops that tests do not measure bodily intelligence", sub(EN, "Intelligence tests do not measure bodily intelligence.\n", "")),
-    (T, "IQ217 placed in the principles", sub(J, "直観で振らず、数で確かめます。", "身体的知性 IQ217 で、直観で振らず、数で確かめます。")),
-    (T, "a lore name placed in the legal frame", sub(EN, "The sword is a metaphor.\n", "The sword is a metaphor, as in Kesazu no tachi.\n")),
-    (T, "IQ217 placed in the README", add("README.md", "\n開祖は IQ217 です。\n")),
-    (T, "the lore says the forms are bodily", sub(J, "どれも考えの運びで、体を動かす手順はありません。", "どれも体の運びです。")),
-    (T, "the legal frame drops that no organisation approved it", sub(J, "既存の流派から派生したものではなく、どの団体の承認も受けていません。\n", "")),
-    (T, "the legal frame drops the lawyer sentence", sub(EN, "This reading has not been checked by a lawyer.\n", "")),
-    (T, "the legal frame drops that J-PlatPat was not checked", sub(J, "商標の登録簿（J-PlatPat）には、この作業環境から届かず、確かめていません。\n", "")),
-    (T, "a rank word as a claim", add(J, "\n開祖は免許皆伝です。\n")),
-    (T, "monthly fees offered", add(J, "\n入門を受け付けます。\n")),
-    (T, "a borrowed technique name", sub(J, "#### 窓読み", "#### 燕返し")),
-    (T, "a borrowed style name in English", add(EN, "\nIt resembles Hiten Mitsurugi.\n")),
-    (T, "the statute is misquoted", sub(J, "器具を隠して携帯していた者」", "器具を携帯していた者」")),
-    (T, "a kept quotation of the page is no longer cited", sub(J, "（`tkr-errata`）", "")),
-    (T, "a citation of a quotation that is not kept", sub(EN, "(`tkr-ten`)", "(`tkr-twelve`)")),
-    (T, "the name written in the README", add("README.en.md", "\nThe operator is the founder of Tenki Kenri-ryū.\n")),
-    (T, "the exception dropped from CLAUDE.md", sub("CLAUDE.md", "「天機剣理流開祖」の名乗りだけは", "名乗りは")),
-    (T, "the English page has a posture fewer", sub(EN, "#### Fudemochi (holding the brush)", "Fudemochi (holding the brush)")),
-    (T, "the pages lose their mutual link", sub(EN, "[日本語](./tenki-kenri-ryu.md)", "日本語")),
-    (K, "the statement says it differs in nothing", sub(J, "ほかの点では、合気道と違うとも述べました。\n", "")),
-    (K, "the English page drops that aikido is the art, not an organisation", sub(EN, "Aikido here is the name of a martial art, not of any organisation.\n", "")),
-    (K, "the page explains aikido's reason of the sword", add(J, "\n合気道の剣の理は、相手と一つになることです。\n")),
-    (K, "an aikido technique named", sub(J, "#### 空座", "#### 小手返し")),
-    (K, "an English aikido word", add(EN, "\nThe forms are done after ukemi.\n")),
-    (K, "the disclaimer of derivation dropped", sub(J, "天機剣理流は、どの合気道の流派や団体から派生したものでも、その一部でもなく、承認も受けていません。\n", "")),
-    (C[17], "the page says 4 postures", sub(J, "構えは 3 つです。", "構えは 4 つです。")),
-    (C[17], "the English page says 6 forms", sub(EN, "There are 5 forms.", "There are 6 forms.")),
-    (C[17], "a number not in the ledger on the page", add(J, "\n稽古は 9 年です。\n")),
-    (C[16], "a sentence of the page not in です/ます", add(J, "\n開祖は独りで立つ。\n")),
-    (C[16], "bold on the page", sub(J, "天機剣理流開祖 根本卓哉", "**天機剣理流開祖 根本卓哉**")),
-    (C[6], "a claim of an effect on the page", add(J, "\n稽古には健康によい働きがあります。\n")),
+    (C[19], ".zenodo.json loses the disclosure", sub(".zenodo.json", "Claude is not an author.", "Claude helped.")),
+    (C[19], ".zenodo.json gives an affiliation", sub(".zenodo.json", '"orcid": "0009-0000-1406-0547"', '"orcid": "0009-0000-1406-0547", "affiliation": "x"')),
+    (C[19], ".zenodo.json names the MIT licence", sub(".zenodo.json", '"license": "cc-by-4.0"', '"license": "mit"')),
+    (C[19], ".zenodo.json names another repository in the title", sub(".zenodo.json", '"title": "budo-first-person-notes: ', '"title": "self-correction: ')),
 ]
 
 if __name__ == "__main__":

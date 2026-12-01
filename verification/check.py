@@ -297,16 +297,17 @@ def disclosure(F):
 
 
 NOT_HANDLED = {"README.md": ["氣の効果について、何も主張しません。肯定も否定もしません。", "Sophaxis のことは、この記録では扱いません。",
-                             "氣の原理を、独学の系列の研究の主題にしません。"],
+                             "氣の原理を、独学の系列の研究の主題にしません。", "運営者の名乗りの読み物は、別のサイト「天機剣理流」（https://tenki-kenri-ryu.vercel.app/）にあり、この記録では扱いません。"],
                "README.en.md": ["No claim is made about the effects of ki, either for or against.", "Sophaxis is not handled in this record.",
-                                "The principle of ki is not made a research topic of the self-taught series."]}
+                                "The principle of ki is not made a research topic of the self-taught series.", "The operator's self-given name is set out on a separate site, Tenki Kenri-ryū (https://tenki-kenri-ryu.vercel.app/), and is not handled in this record."]}
 EFFECT = re.compile(r"効果が(?:ある|あり|あった|出)|効能|効き目|治(?:る|った|療)|癒(?:す|し|え)|健康に(?:よい|良い)|"
                     r"\b(?:heals?|healing|cures?|therapeutic|effective|efficacy|improves? (?:health|the body))\b", re.I)
 
 
 def not_handled(F):
     """What is not handled is said in both READMEs, and nothing anywhere claims an effect of ki. Sophaxis is named only
-    in the sentence that says it is not handled."""
+    in the sentence that says it is not handled. The operator's site of the self-given name is named only in the one
+    pointer that says it is not handled here (2026-12-01)."""
     bad = []
     for f, must in NOT_HANDLED.items():
         sec = section(F.get(f, ""), HEADS[f][3])
@@ -322,6 +323,9 @@ def not_handled(F):
         rest = t.replace(NOT_HANDLED["README.md"][1], "").replace(NOT_HANDLED["README.en.md"][1], "")
         if f in PROSE and "Sophaxis" in rest:
             bad.append(f + ": Sophaxis is named outside the sentence that says it is not handled")
+        rest = t.replace(NOT_HANDLED["README.md"][-1], "").replace(NOT_HANDLED["README.en.md"][-1], "")
+        if f in PROSE and ("天機剣理流" in rest or "Tenki Kenri" in rest):
+            bad.append(f + ": the operator's other site is named outside the one pointer (2026-12-01)")
     return bad
 
 
@@ -350,7 +354,7 @@ CHECKS = [
     ("Both READMEs carry the entries and the items of verification word for word", readme_tables),
     ("Experience and verification are apart: sections in order, no claim of a check in the record of experience, every item not done", separation),
     ("The disclosure links the record of conflicts of interest and restates its conditions, the name rule and rule 15, and the note of 2026-11-23 says the position is unchanged", disclosure),
-    ("What is not handled is said in both READMEs; nothing claims an effect of ki; Sophaxis only where it is set aside", not_handled),
+    ("What is not handled is said in both READMEs; nothing claims an effect of ki; Sophaxis and the site of the self-given name only where they are set aside", not_handled),
     ("No name of a person of the school", person_names),
     ("Copies of the canonical files and the licences are byte-identical (sha256)", rules.copies),
     ("No name of the operator's own university in any spelling, other place of creative work, self-title, item of rule 10 or single relative", rules.words_not_written),
@@ -442,6 +446,8 @@ BREAKS = [
     (C[17], "the prose says 8 years", sub("README.md", "運営者は、心身統一合氣道を通算 7 年経験しました。", "運営者は、心身統一合氣道を通算 8 年経験しました。")),
     (C[17], "the English prose says 5 years under the teacher", sub("README.en.md", "For 4 of those years", "For 5 of those years")),
     (C[17], "a number not in the ledger of numbers", add("README.md", "\n稽古は 300 回でした。\n")),
+    (C[6], "the site of the self-given name is named outside its pointer", add("README.md", "\n天機剣理流の稽古です。\n")),
+    (C[6], "the pointer to the site of the self-given name is dropped", sub("README.en.md", "The operator's self-given name is set out on a separate site, Tenki Kenri-ryū (https://tenki-kenri-ryu.vercel.app/), and is not handled in this record.", "")),
     (C[18], "README.md does not link the English page", sub("README.md", "[English](./README.en.md)", "English")),
     (C[19], ".zenodo.json loses the disclosure", sub(".zenodo.json", "Claude is not an author.", "Claude helped.")),
     (C[19], ".zenodo.json gives an affiliation", sub(".zenodo.json", '"orcid": "0009-0000-1406-0547"', '"orcid": "0009-0000-1406-0547", "affiliation": "x"')),

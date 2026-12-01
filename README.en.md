@@ -102,6 +102,13 @@ No part of this record claims that anything was checked.
 - Sophaxis is not handled in this record.
 - The principle of ki is not made a research topic of the self-taught series.
 
+## The self-given name
+
+The operator's self-given name, with its lore, its sources and its legal frame, is kept apart on [a page of its own](./ryuha/tenki-kenri-ryu.en.md).
+The name is used only on that page.
+That page is neither the record of experience nor verification.
+It is separate from both sections above.
+
 ## Form of the record
 
 An entry of the record of experience has these fields.
@@ -126,7 +133,7 @@ Entries of experience carry no field of verification, and items of verification 
 ## Checks
 
 ```
-python3 verification/check.py            # fields, quotations, years and grades, the separation, the disclosure, names, copies, writing, numbers
+python3 verification/check.py            # fields, quotations, years and grades, the separation, the disclosure, names, copies, writing, numbers, the page of the name
 python3 verification/check.py --online   # fetch the source pages again from main of cpsbvbng26-dotcom and look for the quotations
 python3 verification/check.py --break    # break each check once and see it fail
 ```
